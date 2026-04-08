@@ -1,0 +1,41 @@
+# Python cache and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments
+.venv/
+.venv.bad-20260323/
+venv/
+env/
+.git.backup-*/
+
+# Local secrets and machine-specific config
+.env
+.env.*
+!.env.example
+
+# Project runtime/generated artifacts
+audios/
+recordings/
+logs/
+tmp/
+models/
+mensaje_legal/temp_*
+
+# Backup and scratch files
+*.bak
+*.bak_*
+*_bak
+*.tmp
+=0.9.2
+
+# Editors and OS files
+.DS_Store
+.idea/
+.vscode/

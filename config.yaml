@@ -1,0 +1,45 @@
+# config.yaml
+# Configuración global del orquestador IA (versión standalone, sin telefonía ni red)
+#no sirve para nada
+# --- MODELOS ---
+
+stt:
+  name: azure-whisper
+  provider: azure
+  model_name: whisper
+  language: es-ES
+  sample_rate: 16000
+  format: pcm16
+  device: cpu
+
+
+azure:
+  subscription_key: ${AZURE_SPEECH_KEY}
+  region: ${AZURE_REGION}
+  endpoint: https://ml-azure-norway-resource.cognitiveservices.azure.com/openai/deployments/whisper/audio/transcriptions
+
+llm:
+  provider: azure                  
+  model: deepseek
+  temperature: 0.3
+
+tts:
+  name: piper
+  model_path: models/es_ES-carlfm-high.onnx
+  length_scale: 0.9
+  volume: 1.0
+  noise_scale: 0.6
+  noise_w_scale: 0.7
+  normalize_audio: true
+
+# --- ESTADOS Y PROMPTS ---
+states_file: data/states.yaml
+global_prompt_file: data/prompts/global_prompt.txt
+
+# --- LOGGING ---
+log_level: INFO
+log_path: logs/orquestador.log
+
+# --- GENERAL ---
+language: es
+debug: true

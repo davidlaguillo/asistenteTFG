@@ -1,0 +1,14 @@
+ticket_create:
+  prompt_file: "data/prompts/ticket_create.txt"
+
+ticket_lookup:
+  prompt_file: "data/prompts/ticket_lookup.txt"
+
+org_info:
+  prompt_file: "data/prompts/org_info.txt"
+
+transfer_normal:
+  prompt_file: "data/prompts/horario_traspaso.txt"
+
+transfer_emergency:
+  prompt_file: "data/prompts/emergencia.txt"

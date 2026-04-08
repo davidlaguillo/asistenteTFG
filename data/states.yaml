@@ -1,0 +1,5 @@
+saludo:
+  prompt_file: "data/prompts/saludo.txt"
+
+conversacion:
+  prompt_file: "data/prompts/conversacion.txt"

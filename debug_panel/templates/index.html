@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucía Debug Panel</title>
+  <link rel="stylesheet" href="{{ request.url_for('debug-static', path='debug_panel.css') }}">
+</head>
+<body data-api-base="{{ api_base }}" data-ws-path="{{ ws_path }}">
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Runtime Debug</p>
+        <h1>Panel de llamadas en tiempo real</h1>
+        <p class="hero-copy">Estado vivo, timeline funcional y traza técnica del agente telefónico.</p>
+      </div>
+      <div class="hero-status">
+        <span class="pill pill-live">Live</span>
+        <span id="wsStatus" class="pill pill-muted">Conectando</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel call-list-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Llamadas</p>
+            <h2>Activas y recientes</h2>
+          </div>
+          <button id="refreshCalls" class="ghost-button" type="button">Refrescar</button>
+        </div>
+        <div id="callsList" class="calls-list"></div>
+      </aside>
+
+      <section class="workspace">
+        <div id="emptyState" class="panel empty-state">
+          <p class="panel-kicker">Sin selección</p>
+          <h2>Elige una llamada para inspeccionarla</h2>
+          <p>Cuando entre una llamada, aparecerá aquí con su estado actual, los turnos, las tools y la traza técnica.</p>
+        </div>
+
+        <div id="callWorkspace" class="workspace-stack" hidden>
+          <section class="panel call-summary">
+            <div class="call-summary-head">
+              <div>
+                <p id="callStatusLabel" class="panel-kicker">Llamada</p>
+                <h2 id="callTitle">Sin llamada</h2>
+              </div>
+              <div id="callBadges" class="badge-row"></div>
+            </div>
+            <div class="meta-grid">
+              <div class="meta-card">
+                <span class="meta-label">Origen</span>
+                <strong id="fromNumber">-</strong>
+              </div>
+              <div class="meta-card">
+                <span class="meta-label">Destino</span>
+                <strong id="toNumber">-</strong>
+              </div>
+              <div class="meta-card">
+                <span class="meta-label">Último usuario</span>
+                <strong id="lastUserText">-</strong>
+              </div>
+              <div class="meta-card">
+                <span class="meta-label">Última respuesta</span>
+                <strong id="lastAgentText">-</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="workspace-grid">
+            <article class="panel timeline-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="panel-kicker">Timeline</p>
+                  <h2>Resumen de la llamada</h2>
+                </div>
+              </div>
+              <div id="timeline" class="event-feed timeline-feed"></div>
+            </article>
+
+            <article class="panel trace-panel">
+              <div class="panel-head trace-head">
+                <div>
+                  <p class="panel-kicker">Traza técnica</p>
+                  <h2>Eventos internos</h2>
+                </div>
+                <div class="trace-toolbar">
+                  <input id="traceFilter" type="search" placeholder="Filtrar por texto, tool o evento">
+                  <label class="toggle"><input id="showSummary" type="checkbox" checked> Resumen</label>
+                  <label class="toggle"><input id="showRuntime" type="checkbox" checked> Runtime</label>
+                </div>
+              </div>
+              <div id="trace" class="event-feed trace-feed"></div>
+            </article>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ request.url_for('debug-static', path='debug_panel.js') }}"></script>
+</body>
+</html>

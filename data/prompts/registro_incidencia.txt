@@ -1,0 +1,7 @@
+Prompt legacy no usado por el runtime actual.
+La logica operativa de backend se ha dividido en:
+- ticket_create
+- ticket_lookup
+- org_info
+
+Si este prompt se carga por error, no hables al usuario y remite la resolucion a los procedimientos nuevos.
